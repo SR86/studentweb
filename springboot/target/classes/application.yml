@@ -1,0 +1,40 @@
+server:
+  port: 9090
+  address: 127.0.0.1
+
+#jasypt:
+#  encryptor:
+#    password: secretKey
+#    iv-generator-classname: org.jasypt.iv.NoIvGenerator
+#    algorithm: PBEWithMD5AndTripleDES
+#    key-obtention-iterations: 1000
+#    pool-size: 1
+#    provider-name:
+#    provider-class-name: null
+#    salt-generator-classname: default
+#    string-output-type: base64
+#    property:
+#      # 标识为加密属性的前缀
+#      prefix: ENC(
+#      # 标识为加密属性的后缀
+#      suffix: )
+# 数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+#    cj.jdbc.Driver
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/logindemo?serverTimezone=UTC
+#    url: jdbc:mysql://localhost:3306/logindemo?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+      enabled: true
+#    context-path:
+# 配置mybatis实体和xml映射
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
